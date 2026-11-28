@@ -17,6 +17,8 @@ const MIME_TYPES = {
   '.webmanifest': 'application/manifest+json',
 };
 
+const STATIC_EXTS = new Set(Object.keys(MIME_TYPES).filter((ext) => ext !== '.html'));
+
 function sendFile(res, filePath) {
   const ext = path.extname(filePath);
   res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
@@ -35,8 +37,18 @@ const server = http.createServer((req, res) => {
   const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
   const candidate = path.join(DIST_DIR, safePath === '/' ? 'index.html' : safePath);
 
-  if (candidate.startsWith(DIST_DIR) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+  if (
+    candidate.startsWith(DIST_DIR) &&
+    fs.existsSync(candidate) &&
+    fs.statSync(candidate).isFile()
+  ) {
     sendFile(res, candidate);
+    return;
+  }
+
+  if (urlPath.startsWith('/assets/') || STATIC_EXTS.has(path.extname(urlPath))) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not Found');
     return;
   }
 

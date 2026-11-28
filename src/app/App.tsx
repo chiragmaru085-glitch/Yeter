@@ -80,7 +80,9 @@ export function App() {
               Operating Mode
             </h2>
             <p className="mt-2 text-lg font-medium">
-              {runtime.mode === 'local' ? 'Mode A — Local Evaluation' : 'Mode B — Connected Workspace'}
+              {runtime.mode === 'local'
+                ? 'Mode A — Local Evaluation'
+                : 'Mode B — Connected Workspace'}
             </p>
             <p className="mt-1 text-sm text-[var(--text-muted)]">
               {runtime.supabaseConfigured

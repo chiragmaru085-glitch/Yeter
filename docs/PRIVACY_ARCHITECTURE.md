@@ -1,6 +1,6 @@
 # Privacy Architecture
 
-**Philosophy:** *Remember the promise, not the conversation.*
+**Philosophy:** _Remember the promise, not the conversation._
 
 - Local-first by default; cloud sync is opt-in (Mode B).
 - No raw audio capture or storage by Yeter.

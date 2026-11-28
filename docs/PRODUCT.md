@@ -12,7 +12,7 @@ Rural cattle feed shops and small distributors manage partial deliveries, cancel
 ## Core Workflow (Planned)
 
 1. Shop owner imports or creates a dispatch sheet (CSV or manual).
-2. Delivery worker dictates delivery outcomes via Wispr Flow (e.g., *"Ravi took six. Bring the other two on Friday."*).
+2. Delivery worker dictates delivery outcomes via Wispr Flow (e.g., _"Ravi took six. Bring the other two on Friday."_).
 3. Deterministic parser extracts structured quantities, dates, and intent.
 4. Worker explicitly confirms the parsed summary before any ledger mutation occurs.
 5. Next day's dispatch sheet is reconciled against outstanding commitments without silently guessing.
