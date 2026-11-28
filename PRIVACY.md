@@ -1,6 +1,6 @@
 # Privacy Policy & Architecture Commitments
 
-**Tagline:** *Remember the promise, not the conversation.*
+**Tagline:** _Remember the promise, not the conversation._
 
 ## Principles
 

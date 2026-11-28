@@ -1,7 +1,7 @@
 # Yeter (יֶתֶר — Remainder)
 
 **Spoken today. Remembered tomorrow.**  
-*Remember the promise, not the conversation.*
+_Remember the promise, not the conversation._
 
 A privacy-first, voice-first delivery ledger for rural businesses, featuring offline persistence, customer commitment tracking, and cross-device synchronization.
 
@@ -15,7 +15,7 @@ Rural cattle feed shops and small distribution businesses handle partial deliver
 
 Yeter enables delivery workers to dictate outcomes naturally via **Wispr Flow** into standard text inputs:
 
-> *"Ravi took six. Bring the other two on Friday."*
+> _"Ravi took six. Bring the other two on Friday."_
 
 Yeter is designed to parse the instruction deterministically, require explicit confirmation, record the remaining commitment, and reconcile it against future dispatch sheets without silently guessing.
 
@@ -33,10 +33,10 @@ Yeter is designed to parse the instruction deterministically, require explicit c
 
 ## 4. Planned Technology Architecture
 
-- **Frontend (Foundation installed):** React 19, TypeScript, Vite, Tailwind CSS, Lucide Icons. *(Planned: shadcn/ui, Motion, Zustand, TanStack Query, Sonner, Zod, date-fns, i18next, Papa Parse, Dexie.js, Vite PWA/Workbox).*
+- **Frontend (Foundation installed):** React 19, TypeScript, Vite, Tailwind CSS, Lucide Icons. _(Planned: shadcn/ui, Motion, Zustand, TanStack Query, Sonner, Zod, date-fns, i18next, Papa Parse, Dexie.js, Vite PWA/Workbox)._
 - **Voice Input:** Wispr Flow via standard text inputs + deterministic contextual parser (no mandatory external LLM).
 - **Optional Cloud Backend (Mode B, Planned):** Supabase (PostgreSQL, Auth, Realtime, RLS, SQL functions, migrations).
-- **Testing & Quality:** Vitest, ESLint, Prettier, GitHub Actions, Gitleaks. *(Planned: Playwright, fast-check, pgTAP, axe-core, Trivy, CodeQL).*
+- **Testing & Quality:** Vitest, ESLint, Prettier, GitHub Actions, Gitleaks. _(Planned: Playwright, fast-check, pgTAP, axe-core, Trivy, CodeQL)._
 
 ## 5. Operating Modes
 
