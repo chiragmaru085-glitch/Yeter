@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|sw\\.js$|registerSW\\.js$|workbox-.*\\.js$|manifest\\.webmanifest$|robots\\.txt$|favicon\\.ico$).*)",
       "destination": "/index.html"
     }
   ]
