@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+:root {
+  --yeter-forest: #132820;
+  --yeter-sage: #d6e8c9;
+  --yeter-ivory: #f8f8f3;
+  --yeter-charcoal: #202421;
+
+  --bg-page: var(--yeter-ivory);
+  --bg-surface: #ffffff;
+  --bg-accent: var(--yeter-sage);
+  --text-primary: var(--yeter-charcoal);
+  --text-muted: #4b554e;
+  --border-subtle: rgba(19, 40, 32, 0.14);
+}
+
+:root[data-theme='dark'] {
+  --bg-page: var(--yeter-forest);
+  --bg-surface: #1a352b;
+  --bg-accent: rgba(214, 232, 201, 0.14);
+  --text-primary: var(--yeter-ivory);
+  --text-muted: #c8d6cc;
+  --border-subtle: rgba(214, 232, 201, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-page: var(--yeter-forest);
+    --bg-surface: #1a352b;
+    --bg-accent: rgba(214, 232, 201, 0.14);
+    --text-primary: var(--yeter-ivory);
+    --text-muted: #c8d6cc;
+    --border-subtle: rgba(214, 232, 201, 0.2);
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family:
+    'Inter',
+    'Noto Sans Devanagari',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
