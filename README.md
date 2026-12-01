@@ -26,10 +26,11 @@ Yeter is designed to parse the instruction deterministically, require explicit c
 
 ## 3. Current Implementation Status
 
-> **Current Stage: Step 00 — Repository Initialization**
+> **Current Stage: Step 00 — Foundation & Infrastructure**
 
-- **Implemented:** Project foundation, Vite + React + TypeScript + Tailwind CSS shell, light/dark/system theme support, runtime mode detection (`Mode A — Local Evaluation` by default), Docker & Docker Compose setup on port 3000, Vercel SPA config, GitHub Actions CI workflow, and initial architecture documentation.
+- **Implemented:** Project foundation, Vite + React + TypeScript + Tailwind CSS shell, light/dark/system theme support, runtime mode detection (`Mode A — Local Evaluation` by default), reproducible `package-lock.json`, Docker & Docker Compose setup on port 3000, live Vercel production deployment ([yeter-kappa.vercel.app](https://yeter-kappa.vercel.app)), GitHub Actions CI (`verify`, `docker-smoke`, `secret-scan`), `main` branch protection, and initial architecture documentation.
 - **Planned (not yet implemented):** Core domain ledger engine, deterministic Hindi/Hinglish/English voice parser, IndexedDB/Dexie offline persistence, CSV dispatch import/export, reconciliation engine, and optional Supabase Mode B sync/auth.
+- **Known Limitations:** Product workflows (delivery recording, voice parsing, dispatch reconciliation, and cloud sync) are not yet implemented; the current application renders the Step 00 foundation shell only.
 
 ## 4. Planned Technology Architecture
 
@@ -45,12 +46,24 @@ Yeter is designed to parse the instruction deterministically, require explicit c
 
 ## 6. Local Startup
 
+**Required runtime:** Node.js 22 LTS (`>=22.12.0`, CI uses `22.14.0`) and npm 10+.
+
 ```bash
 npm ci
 npm run dev
 ```
 
 Open `http://localhost:3000`. No `.env` file is required.
+
+Verification commands:
+
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
 ## 7. Docker Startup (Evaluation Environment)
 
@@ -69,10 +82,11 @@ VITE_SUPABASE_URL=
 VITE_SUPABASE_PUBLISHABLE_KEY=
 ```
 
-## 9. Planned Deployment
+## 9. Deployment & Team Workflow
 
-- **Frontend:** Vercel (`npm run build` -> `dist/`, SPA rewrites configured in `vercel.json`).
-- **Backend (Mode B):** Supabase.
+- **Live Frontend (Vercel):** [https://yeter-kappa.vercel.app](https://yeter-kappa.vercel.app) (`npm ci` -> `npm run build` -> `dist/`, SPA rewrites configured in `vercel.json`).
+- **Backend (Mode B, Prepared):** Supabase project provisioned in Mumbai (`ap-south-1`); schema, auth, and sync are deferred to upcoming steps.
+- **Team Workflow:** Create a feature/fix branch from `main`, open a pull request targeting `main`, ensure all CI checks (`verify`, `docker-smoke`, `secret-scan`) pass, and obtain at least 1 team approval before merging. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 10. Privacy Principles
 
