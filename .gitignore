@@ -31,3 +31,6 @@ test-results/
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# Vercel local link metadata
+.vercel
